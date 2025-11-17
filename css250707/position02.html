@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>position 02</title>
+    <style>
+        p {
+            width: 500px;
+            height: 200px;
+            border: 1px solid gray;
+            background-color: lightgray;
+            pad: 10px;
+            line-height: 2em;
+        }
+        #p1 { 
+            /* 기본값 */
+            position: static;
+        }
+        #p2 {
+            background-color: aqua;
+            /* position: static; */
+        }
+        #p3 {
+            background-color: orange;
+            position: relative;
+            left: 50px;
+            top: -50px;
+        }
+        #p4 { 
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            border-radius: 50%;
+            position: fixed;
+            bottom: 0px;
+            right: 0px;
+        }
+    </style>
+</head>
+<body>
+<div id="container">
+    <p id="p1">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Laboriosam ad perferendis quibusdam, dolore totam quae a rem esse minima temporibus nam facere porro voluptatibus officiis odio quam asperiores quidem id.
+    </p>
+    <p id="p2">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Laboriosam ad perferendis quibusdam, dolore totam quae a rem esse minima temporibus nam facere porro voluptatibus officiis odio quam asperiores quidem id.
+    </p>
+    <p id="p3">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Laboriosam ad perferendis quibusdam, dolore totam quae a rem esse minima temporibus nam facere porro voluptatibus officiis odio quam asperiores quidem id.
+    </p>
+    <p id="p4"></p>
+</div>
+</body>
+</html>

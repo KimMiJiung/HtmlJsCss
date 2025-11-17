@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>입력 함수</title>
+</head>
+<body>
+    <script>
+        // 입력함수 1번
+        /*
+        let name = prompt("당신의 이름을 입력하시오");
+        console.log(name);
+        document.write("<h1>" + name + "</h1>");
+        */
+
+        // 문제1) 국어, 영어, 수학 점수를 입력하여 총점과 평균을 출력하시오.
+        // 평균은 소수점 이하 둘째 자리까지 반올림하여 출력하시오
+        // 국어: 95 
+        // 영어: 95
+        // 수학: 94
+        // 총점: 284
+        // 평균: 94.6666666666666666
+        // let kor = prompt("국어 점수를 입력하시오.");
+        // console.log("국어 점수: " + kor);
+
+        // let sum = 0;
+        // let sub = ['국어', '영어', '수학']
+
+        // for (let i = 0; i < sub.length; i++){
+        //     let score = prompt(sub[i] + "점수를 입력하세요")
+        //     score = parseInt(score)
+        //     sum += score
+        // }
+        // let evg = sum / sub.length
+        // console.log("합계:" + sum);
+        // console.log("평균:" + evg);
+
+        /*
+        let kor = Number(prompt("국어 점수를 입력하시오."));
+        let eng = Number(prompt("영어 점수를 입력하시오."));
+        let mat = Number(prompt("수학 점수를 입력하시오.")); 
+        
+        let tot = kor + eng + mat;
+        let avg = tot / 3;
+        console.log("국어: " + kor); 
+        console.log("영어: " + eng);  
+        console.log("수학: " + mat);
+        console.log("총점" + tot);
+        console.log("평균" + avg.toFixed(2));
+        */
+        // 문제2) 반지름을 입력하여 원의 둘레와 원의 면적을 구하시오.
+        // 원주율은 3.141596을 사용하고, 상수로 선언하시오.
+        // 원의 둘레와 면적은 소수점 6자리까지 반올림하여 표시하시오.
+        // 반지름(radius ), 면적(area), 둘레(perimeter), 원주율(pi)
+        // 원의 면적: 파이 * 반지름 * 반지름
+        // 원의 둘레: 2 * 원주율 * 반지름
+        let radius = Number(prompt("반지름을 입력하시오."));
+        const pi = 3.141596;
+
+        let area = pi * radius * radius
+        let perimeter = 2 * pi * radius;
+
+        console.log("원의 면적: " + area.toFixed(6));
+        console.log("원의 둘레: " + perimeter.toFixed(6));       
+    </script>
+</body>
+</html>

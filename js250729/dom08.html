@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #container { width: 900px; margin: 10px auto;}
+        #box1, #box2 {
+            display: flex; justify-content: center; align-items: center;
+            width: 100%; height: 200px; border: 1px solid gray;
+        }
+        img { width: 150px; height: 150px; margin: 10px;}
+        #btns {text-align: center;}
+        #btnImg {
+            width: 200px; height:50px; 
+            background-color:#000; color: #fff;
+            border-radius: 10px; margin-top: 20px;
+            font-weight: bold; font-size: 1.02em; cursor:pointer;
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // box 안의 img를 선택하는 방법
+            // queryXXX() 메서드의 장점: CSS 문법을 그대로 적용할 수 있음.
+            // NodeList(5) [img, img, img, img, img]
+            let box1 = document.querySelectorAll("#box1>img"); // 강아지 이미지 -> 배열
+            let box2 = document.querySelectorAll("#box2>img"); // 고양이 이미지 -> 배열
+            let btnImg = document.querySelector("#btnImg");
+
+
+            console.log(box1);
+            console.log(box2);
+
+            // 웹페이지를 로딩할 때 이미지 불러오기 (강아지)
+            // 2단계
+            for (let i=0; i < box1.length; i++) {
+                box1[i].src = "images/dog0" + [i + 1] + ".PNG";
+            }
+
+            // 배열 활용
+            let dogImg = ["dog01.PNG", "dog02.PNG","dog03.PNG","dog04.PNG","dog05.PNG"]
+            let catImg = ["cat01.PNG", "cat02.PNG","cat03.PNG","cat04.PNG","cat05.PNG"]
+ 
+            btnImg.addEventListener("click", () => {
+                box2.forEach((v,i) => {
+                    v.src = "images/" + catImg[i];
+                })
+
+                // for (let i=0; i < box2.length; i++) {
+                //     box2[i].src = "images/cat0" + [i + 1] + ".PNG";
+                // }
+            })
+            // for-of문
+            // let cnt = 0;
+            // for (let i of box1) {
+            //     i.src = "images/dog0" + [cnt++] + ".PNG";
+            // }
+
+            // 3단계 - 기본 for문
+            // for(let i=0; i < box1.length; i++) {
+            //     box1[i].src = "images/" + dogImg[i];
+            // }
+
+            // 3단계 - forEach문
+            box1.forEach((v, i) => { v.src = "images/" + dogImg[i];}); 
+
+        });
+    
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>1. 강아지 이미지 불러오기 (웹페이지 로딩할 때)</h2>
+        <div id="box1">
+            <img>
+            <img>
+            <img>
+            <img>
+            <img>                                   
+        </div>
+        <h2>2. 고양이 이미지 불러오기 (버튼을 클릭할 때)</h2>
+        <div id="box2">
+            <img>
+            <img>
+            <img>
+            <img>
+            <img>                                                
+        </div>
+        <div id="btns">
+            <button id="btnImg" >고양이 이미지 불러오기</button>
+        </div>
+
+    </div>
+</body>
+</html>

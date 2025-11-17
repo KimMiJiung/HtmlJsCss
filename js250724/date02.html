@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>date 02</title>
+</head>
+<body>
+    <script>
+        // 2. 날짜 생성: 날짜와 시간을 직접 입력하여 설정하는 방법
+        // 밀라노 동계 올림픽: 2026년 2월 6일
+        // 차기 3개국 월드컵: 2026년 6월 11일
+
+        // 1번 방법
+        // 월은 1을 빼서 보정하여 추가
+        let wDay = new Date(2026, 1, 6, 17, 30, 0, 0); // 년, 월, 일, 시, 분, 초, 밀리초
+        console.log(wDay);
+
+        // 2번 방법
+        let wCup = new Date();
+        wCup.setFullYear(2026);
+        wCup.setMonth(5); // 월은 1을 빼서 보정하여 추가
+        wCup.setDate(11); 
+        wCup.setHours(16);
+        wCup.setMinutes(50);
+        wCup.setSeconds(30);
+        wCup.setMilliseconds(500);
+        console.log(wCup);
+
+        // 문제1) 오늘부터 다음 동계 올림픽까지 남은 시간은 얼마인가?
+        let today = new Date();
+        console.log(today);
+
+        // 날짜와 시간에 대한 밀리초
+        console.log(today.getTime()); // 1753326471654 -> 날짜와 시간에 대한 밀리초
+
+        // let remainTime = wDay.getTime() -today.getTime();
+        let remainTime = wDay -today;
+        console.log(remainTime + "밀리초"); // 17040188411  -> 올림픽과 오늘 사이의 밀리초
+
+        // 해결
+
+        console.log(remainTime/1000 + "초"); // 17038604.04초
+        console.log(remainTime/1000/60 + "분"); // 283976.2191666666분
+        console.log(remainTime/1000/60/60 + "시간");  // 4732.931093888889시간             
+        console.log(remainTime/1000/60/60/24 + "일");  // 197.2049708449074일
+        console.log((remainTime/1000/60/60/24).toFixed(0) + "일");  // 197일
+
+        // 문제2) 오늘부터 다음 월드컵까지 남은 일은 몇 일인가?
+        
+
+
+
+    </script>
+</body>
+</html>

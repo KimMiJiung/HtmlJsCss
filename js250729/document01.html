@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document 객체 01</title>
+    <style>
+        #container { width: 500px; margin: 20px auto;}
+        h2, p { text-align: center;}
+        .content { width: 100%; padding: 20px;}
+        li { margin: 5px; color: blue;}
+
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let country = document.querySelector("#country");
+            let countryList = document.querySelector("#countryList");
+            let btnInsert = document.querySelector("#btnInsert");
+
+            let insertCountry = () => {
+                let txt = country.value;
+                
+                //태그를 생성하는 단계
+                let newTag =  document.createElement("li"); // 1단계: li 태그 생성
+                let newNode = document.createTextNode(txt); // 2단계: 입력값을 텍스트노드로 생성
+                newTag.appendChild(newNode);                // 3단계: li 태그에 텍스트노드를 결합
+                countryList.appendChild(newTag);            // 4단계: ul 태그에 li 태그를 결합
+
+                // 후처리
+                country.value = "";
+                country.focus();               
+            }
+
+            // 버튼 클릭 이벤트
+            btnInsert.addEventListener("click", () => insertCountry());
+
+            // 키 이벤트
+            country.addEventListener("keydown", (e) => {
+                if (e.keyCode == 13) { 
+                    insertCountry();
+                }
+            });
+
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>하나 투어</h2>
+        <p>- 꿈꾸는 대로, 펼쳐지다 -</p>
+        <div class="content">
+            여행하고 싶은 나라: <input type="text" name="country" id="country" autofocus>
+            <button id="btnInsert">목록 추가</button>
+            <br><hr><br>
+            <ul id="countryList"></ul>
+        </div>
+    </div>
+</body>
+</html>

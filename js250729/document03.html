@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document 객체 03</title>
+    <style>
+        #container { width: 600px; margin: 20px auto;}
+        h2, p, .desc { text-align: center;}
+        #tripList1, #tripList2 { padding: 20px;}
+        .t1 {
+            background: url("images/flag02.png") no-repeat left center;
+            padding-left: 32px; margin-left: 10px;
+        }
+        .t2 {
+            background: url("images/flag01.png") no-repeat left center;
+            padding-left: 32px; margin-left: 10px;
+        }
+    </style>
+    <script>
+        // [부모에 대한 자식으로 태그를 추가하는 방법]
+        // 문제) 입력상자에 여행지를 입력하고, 국내 여행지 추가 버튼을 클릭했을 때는 국내 여행지의 자식으로 추가하고,
+        // 해외 여행지 추가 버튼을 클릭했을 때는 해외 여행지의 자식으로 추가하시오.
+        // - 입력상자에 대한 유효성 검사를 하시오.
+        // - 입력 후 입력상자를 비우고, 포커스를 넣어 주시오.
+        // - 국내 여행지는 태극기, 아이콘, 해외 여행지는 깃발 아이콘이 왼쪽에 나타나도록 처리하시오. (css)
+        // document.addEventListener("DOMContentLoaded", () => {
+        //     let trip = document.querySelector("#trip");             
+        //     let tripList1 = document.querySelector("#tripList1");
+        //     let tripList2 = document.querySelector("#tripList2");           
+        //     let btnTrip1 = document.querySelector("#btnTrip1");
+        //     let btnTrip2 = document.querySelector("#btnTrip2");
+
+        //     // 버튼1의 클릭 이벤트
+        //     btnTrip1.addEventListener("click", () => {
+        //         let txt = trip.value;
+        //         let divTag = document.createElement("div");
+        //         let imgTag = document.createElement("img");
+        //         let newNode = document.createTextNode(txt);
+
+        //         imgTag.src = "images/flag02.PNG";
+        //         divTag.appendChild(imgTag)                
+        //         divTag.appendChild(newNode);
+       
+        //         tripList1.appendChild(divTag); 
+                               
+        //         trip.value = "";
+        //         trip.focus();
+        //     });
+
+        //     // 버튼2의 클릭 이벤트
+        //     btnTrip2.addEventListener("click", () => {
+        //         let txt = trip.value;
+        //         let divTag = document.createElement("div");
+        //         let imgTag = document.createElement("img");                
+        //         let newNode = document.createTextNode(txt);
+
+        //         imgTag.src = "images/flag01.PNG";
+        //         divTag.appendChild(imgTag)                
+        //         divTag.appendChild(newNode);
+
+        //         tripList2.appendChild(divTag); 
+
+        //         trip.value = "";
+        //         trip.focus();                
+        //     })
+        // });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            let trip = document.querySelector("#trip");                    
+            let tripList1 = document.querySelector("#tripList1");
+            let tripList2 = document.querySelector("#tripList2");         
+            let btnTrip1 = document.querySelector("#btnTrip1");   
+            let btnTrip2 = document.querySelector("#btnTrip2");
+            /*
+            // 1번 방법
+            // // 버튼1의 클릭 이벤트
+            // btnTrip1.addEventListener("click", () => {
+            //     // 전처리 - 유효성 검사
+            //     if (!trip.value) {
+            //         alert("추천 여행지를 입력하시오.");
+            //         trip.focus();
+            //         return;
+            //     }
+
+            //     let newTag = document.createElement("div");              // 1단계 태그생성   
+            //     let imgTag = document.createElement("img");              
+            //     let newTextNode = document.createTextNode(trip.value);   // 2단계 텍스트노드 생성       
+            //     newTag.appendChild(newTextNode);                         // 3단계: 태그에 텍스트노드 부착 
+            //     tripList1.appendChild(newTag);                           // 4단계 부모 태그에 새로운 태그  
+                
+            //     // 후처리
+            //     trip.value = "";
+            //     trip.focus();
+        
+            // });
+
+            // // 버튼2의 클릭 이벤트
+            // btnTrip2.addEventListener("click", () => {
+            //     // 전처리 - 유효성 검사
+            //     if (!trip.value) {
+            //         alert("추천 여행지를 입력하시오.");
+            //         trip.focus();
+            //         return;
+            //     }
+            //     // 본처리             
+            //     let newTag = document.createElement("div");             // 1단계 태그생성
+            //     let imgTag = document.createElement("img");
+            //     let newTextNode = document.createTextNode(trip.value);  // 2단계 텍스트노드 생성
+            //     newTag.appendChild(newTextNode);                        // 3단계: 태그에 텍스트노드 부착
+            //     tripList2.appendChild(newTag);                          // 4단계 부모 태그에 새로운 태그
+                
+            //     // 후처리
+            //     trip.value = "";
+            //     trip.focus();                
+            // })
+
+            */
+            
+            // 2번 방법 - 함수 1개
+            let insertTrip = (flag) => {
+                // 전처리 - 유효성 검사
+                if (!trip.value) {
+                    alert("추천 여행지를 입력하시오.");
+                    trip.focus();
+                    return;
+                }
+
+                // 본처리
+                let newTag = document.createElement("div");              // 1단계 태그생성             
+                let newTextNode = document.createTextNode(trip.value);   // 2단계 텍스트노드 생성       
+                newTag.appendChild(newTextNode);                         // 3단계: 태그에 텍스트노드 부착 
+            
+                // 4단계: 부모 태그에 새로운 태그 복사
+                if (flag) {
+                    newTag.setAttribute("class", "t1");
+                    tripList1.appendChild(newTag);
+                } else {
+                    newTag.setAttribute("class", "t2");
+                    tripList2.appendChild(newTag);
+                }
+
+                // 후처리
+                trip.value = "";
+                trip.focus();                  
+            }
+            btnTrip1.addEventListener("click", () => insertTrip(1));
+            btnTrip2.addEventListener("click", () => insertTrip(0));            
+        });
+
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>낭만 투어</h2>
+        <p>- 꿈은 크게 꾸어라, 그러면 깨어져도 조각이 크다 -</p>
+        <div class="desc">
+            추천 여행지: <input type="text" name="trip" id="trip" autofocus>
+            <button id="btnTrip1">국내 여행지 추가</button>
+            <button id="btnTrip2">국외 여행지 추가</button>
+        </div>
+        <br><hr><br>
+        <div id="tripList1">1. 국내 여행지</div>
+        <div id="tripList2">2. 해외 여행지</div>
+    </div>
+</body>
+</html>

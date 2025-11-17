@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>폼 연습 04</title>
+    <style>
+        #container {
+            width: 500px;
+            margin: 0 auto;
+        }
+        h2 { 
+            text-align: center; 
+        }
+        ul {
+            list-style-type: none;
+        }
+        li {
+            margin-bottom: 10px;
+            margin-left: 40px;
+        }
+        .liBtn {
+            margin-left: 140px;
+            margin-top: 20px;
+        }        
+        label {
+            width: 120px;
+            display: inline-block;
+        }
+        #email {
+            width: 180px;
+            height:15px;
+        }
+    </style>
+</head>
+<body>
+<div id="container">  
+    <h2>배송 정보 입력</h2>
+    <fieldset>
+        <legend>배송정보</legend>
+        <form action="form01.html" method="post" autocomplete="off">
+            <ul>
+                <li>
+                    <label for="name">이름</label><input type="text" name="name" id="name" required autofocus>
+                </li>
+                <li>
+                    <label for="address">배송 주소</label><input type="text" name="address" id="address" size="30" placeholder="주소를 입력하시오.">
+                </li>
+                <li>
+                    <label for="email">이메일 주소</label><input type="email" name="email" id="email">
+                </li>
+                <li>
+                    <label for="phone">전화번호</label><input type="tel" name="phone" id="tel" value="010-1004-1004" readonly>
+                </li>
+                <li class="liBtn">
+                    <input type="submit" value="확인">&emsp;&emsp;
+                    <input type="reset" value="취소">
+                </li>
+            </ul>
+        </form>
+    </fieldset>
+</div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>함수 03</title>
+</head>
+<body>
+    <script>
+        // 전역변수와 지역변수
+
+        // 전역변수
+        let a = "globalA", b = "globalB" , c = "globalC";
+
+        
+        function f1() {
+            // 지역변수
+            let b = "localB", d = "localD";
+
+            console.log("--- 함수 내부 ---");
+            console.log(`a = ${a}`);
+            console.log(`b = ${b}`);  // localB <- 함수 내부에서는 지역변수가 우선
+            console.log(`c = ${c}`);
+            console.log(`d = ${d}`);
+        }
+        f1();
+
+        console.log("--- 함수 외부 ---");
+        console.log(`a = ${a}`);
+        console.log(`b = ${b}`);  // globalB <- 함수 외부에서는 함수 내부에 접근 불가
+        console.log(`c = ${c}`);
+        console.log(`d = ${d}`);  // 에러 발생 <-- 함수 외부에서는 함수 내부에 있는 지역변수에 접근 불가      
+
+    </script>
+</body>
+</html>

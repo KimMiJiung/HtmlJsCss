@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>연산자</title>
+</head>
+<body>
+    <h2>연산자 01</h2>
+    <script>
+        // 1. 산술 연산자(+, -, *, /, %, **(승수))
+        let num1 = 10, num2 = 3;
+        let str1 = "HTML", str2 = "css";
+
+        // 숫자
+        console.log(num1 + num2);
+        console.log(num1 - num2);
+        console.log(num1 * num2);
+        console.log(num1 / num2);
+        console.log(num1 % num2);
+        console.log(3 ** 4);  // 3의 4승
+
+        // 문자열
+        // + 연산자: 문자열의 연결
+        // -, *, / %: NaN
+        console.log(str1 + str2); // HTMLCSS
+        console.log(str1 + num1); // HTML10
+        console.log(num2 + str2); // 3CSS
+        console.log(str1 - str2); // NaN
+        console.log(str1 * str2); // NaN
+        console.log(str1 / str2); // NaN
+        console.log(str1 % str2); // NaN
+
+        // 2. 증감 연산자(++, --)
+        let a = 10, b;
+        // b = ++a;
+        b = a++;
+        console.log("a = " + a);
+        console.log("b = " + b);
+
+         let c = 10, d;
+        // b = ++a;
+
+         d = --c;
+        // d= c--;
+        console.log("c = " + c);
+        console.log("d = " + d);      
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>key 이벤트 03</title>
+    <style>
+        *{ margin: 0; padding: 0;}
+        #heart { color: red;}
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let heart = document.querySelector("#heart");
+            heart.style.position = "absolute";
+
+
+
+            // 이동거리: 20px
+            const block = 20;
+
+            // x, y 좌표
+            //let x = 0, y = 0
+            let [x, y] = [0, 0];
+
+            // 방향키 키값
+            // const left = 37, up = 38, right = 39, down = 40;
+            const [left, up, right, down] = [37, 38,39,40]
+
+            // 좌표 초기화
+            heart.style.left = `${x*block}px`;
+            heart.style.top = `${y*block}px`;
+
+            // 키보드 이벤트
+            // 과제: 상하좌우로 하트 아이콘의 움직이는 영역을 제한하시오.
+            // 방법1: 브라우저창의 범위 안으로 제한하는 방법
+            // 방법2: 브라우저창의 범위를 통과하여 반대편으로 나오도록 하는 방법
+            document.body.addEventListener("keydown", (e) => {
+                // 브라우저창의 크기를 구함
+                let width = window.innerWidth;
+                let height = window.innerHeight;
+                console.log(`width: ${width}, height: ${height}`);
+
+                switch(e.keyCode) {
+                case left: 
+                    if (x <= 0) {
+                        alert("더이상 왼쪽으로 이동할 수 없습니다.");
+                        return;
+                    }
+                    --x;
+                    break;
+                case right:                   
+                    if (x*20+16+30 >= width)  {
+                        alert("더이상 오른쪽으로 이동 할 수 없습니다.");
+                        return;
+                    }
+                    ++x;
+                    break;
+                case up:
+                    if (y <=0) {
+                        alert("더이상 위쪽으로 이동 할 수 없습니다.");
+                        return;
+                    }
+                    --y;
+                    break;
+                case down:
+                    if (y*20+32+40 > height) {
+                        alert("더이상 아래쪽으로 이동할 수 없습니다.");
+                        return;
+                    }
+                    ++y;
+                    break;
+                }
+                heart.style.left = `${x*block}px`;
+                heart.style.top = `${y*block}px`;
+                console.log(`x: ${heart.style.left}, y: ${heart.style.top}`);
+
+            })
+            
+        })
+    </script>
+</head>
+<body>
+    <h1 id="heart">♥</h1>
+</body>
+</html>

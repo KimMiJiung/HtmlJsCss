@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>while 02</title>
+</head>
+<body>
+    <script>
+        // 문제1) 정수를 입력하여 1부터 입력한 수까지 중에서 3의 배수를 출력하고, 
+        // 3의 배수의 개수와 합계를 구하시오.
+        // n, cnt, tot
+
+        let n = Number(prompt("정수를 입력하세요"));  // 입력한 수
+        // let n = 10; //입력한 수   
+        let cnt =  0, tot = 0;   // 개수, 합계             
+        let i = 1;   // 제어변수
+
+        // while (i <= n) {          
+        //     if (i % 3 == 0) {
+        //         console.log(i);                   
+        //         ++cnt
+        //         tot += i;          
+        //     }
+        //     i++;
+        // }
+        console.log(`1부터 ${n}까지의 3의 배수 합계: ${tot}`);
+        console.log(`1부터 ${n}까지의 3의 배수 합계: ${cnt}`);  
+        
+        // 문제2) 정수를 입력하여 1부터 입력한 수까지 중에서 홀수와 짝수의 개수와 합계를 구하시오.
+
+        // let sum1 = 0; //짝수합계
+        // let sum2 = 0; //홀수합계
+        // let e = 0, f = 0;  //짝수값, 홀수값저장
+ 
+        // while (i  <= n) {
+        //     if (i % 2 == 0) {
+        //         console.log("짝수:" + i);
+        //         e += i;
+        //     } else {
+        //         console.log("홀수:"+ i);
+        //         f += i;
+        //     }
+        //     tot = e + f;
+        //     console.log("합계:" + tot);
+        //     i++;
+        // }
+
+        // console.log(`1부터 ${n}까지의 홀수와 짝수 합계: ${tot}`);
+
+        // 문제3) 정수를 입력하여 1부터 입력한 수까지 중에서 3의 배수이고 4의 배수인 수를 출력하고, 
+        // 개수와 합계를 구하시오.
+
+        
+        let c = 0, d = 0, e = 0;
+        while (i  <= n) {
+            if (i % 3 == 0 && i % 4 == 0) {
+                console.log("공통배수:" + i);
+                e = i * 2;
+            } else if (i % 3 == 0) {
+                console.log("3의배수:" + i);
+                c += i;                
+            } else if (i % 4 == 0) {
+                console.log("4의배수:" + i);
+                d += i;               
+            } 
+            tot = c + d + e;
+            console.log("합계:" + tot);            
+            i++;
+        }
+        console.log(`1부터 ${n}까지의3의 배수와 4의 배수의 공통 합계: ${e}`);
+        console.log(`1부터 ${n}까지의 3의 배수 합계: ${c + (e/2)}`);
+        console.log(`1부터 ${n}까지의 4의 배수 합계: ${d + (e/2)}`);
+        console.log(`1부터 ${n}까지의 3의 배수와 4의 배수 합계: ${tot}`);
+        
+    </script>
+</body>
+</html>

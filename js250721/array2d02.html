@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2차원 배열 02</title>
+    <style>
+        #container {
+            width: 800px;
+            margin: 0 auto;
+        }
+        table {
+            width: 100%;
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+        tr{height: 50px;}
+        th, td {
+            border: 1px solid black;
+            text-align: center;
+        }
+        .odd { background-color: #eee;}
+        .even { background-color : beige;}
+        tr:first-child { background-color: skyblue; }        
+    </style>
+</head>
+<body>
+<div id="container">
+
+
+    <script>
+        // 문제1) 2차원 배열 students를 테이블을 활용하여 웹화면에 출력하시오.
+        // 문제2) 각 학생에 대해 총점과 평균을 저장하시오.
+        // 문제3) 모든 학생의 중간, 기말, 총점, 평균을 저장하시오.
+        // 1차원 배열
+        /*
+        let s1 = ["오이영", "컴공", 88, 76];
+        let s2 = ["표남경", "수학", 70, 83];
+        let s3 = ["엄재일", "행정", 92, 95];
+        let s4 = ["김사비", "물리", 92, 76];
+        let s5 = ["구도원", "건축", 97, 88];                                
+        */
+
+        // 2차원 배열
+        // 행은 학생
+        // 열은 이름, 전공, 중간, 기말
+        let students = [
+            ["오이영", "컴공", 88, 76],
+            ["표남경", "수학", 70, 83],
+            ["엄재일", "행정", 92, 95],
+            ["김사비", "물리", 92, 76],
+            ["구도원", "건축", 97, 88]
+        ];
+
+        let tot = 0,  avg = 0.0,  // 총점, 평균
+        tTot = 0, aTot = 0, bTot = 0, gTot = 0;  // 중간합계, 기말합계, 총점합계 평균합계
+        let cnt = 0;
+        document.write(`<table>`);
+        // document.write("<colgroup>");
+        // document.write("<col class='odd'><col class='even'><col class='odd'><col class='even'><col class='odd'><col class='even'>");
+        // document.write("</colgroup>");             
+        for (let i = 0; i <= 5; i++) {
+            if (i == 0) {
+                document.write(`<th>이름</th>`);               
+            } else if (i == 1) {
+                document.write(`<th>전공</th>`);                
+            } else if (i == 2) {
+                document.write(`<th>중간</th>`);  
+            } else  if (i == 3) {
+                document.write(`<th>기말</th>`);                
+            } else if (i == 4) {
+                document.write(`<th>총점</th>`);
+            } else if (i == 5) {
+                document.write(`<th>평균</th>`);               
+            }
+        }            
+        for (let i = 0; i < students.length; i++) {
+            document.write(`<tr>`);
+            tot = 0;
+            avg = 0.0;
+            cnt = 0;
+            for (let j = 0; j < students[i].length; j++) {
+                if (!(isNaN(students[i][j]))) {
+                    tot += students[i][j];
+                    ++cnt;  //중간 기말 cnt 
+                    if (j == 2) {
+                        tTot += students[i][2];          
+                    }
+                    if (j == 3) {
+                        aTot += students[i][3];
+                    }                                    
+                }
+                document.write(`<td>${students[i][j]}</td>`);
+            }
+            document.write(`<td>${tot}</td>`);
+            bTot += tot;
+            avg = tot / cnt;
+            gTot += avg / 5;
+            document.write(`<td>${avg.toFixed(2) }</td>`);            
+            document.write(`</tr>`);
+        }
+
+        document.write(`<tr>`);             
+        for (let j = 0; j < 6; j++) {            
+            if (j == 2) {
+                document.write(`<td>${tTot}</td>`);
+            } else if(j == 3) {
+                document.write(`<td>${aTot}</td>`);
+            } else if (j == 4) {
+                document.write(`<td>${bTot}</td>`);
+            } else if (j == 5) {
+                document.write(`<td>${gTot }</td>`);                
+            } else {
+                document.write(`<td></td>`);
+            }
+        }
+     
+        document.write(`</table>`);
+
+    </script>
+    </div>    
+</body>
+</html>
+
+<!-- studuents[0][2]
+studuents[1][2]
+studuents[2][2]  ->
+studuents[3][2]
+studuents[4][2]
+
+studuents[0][3]
+studuents[1][3]
+studuents[2][3]  ->
+studuents[3][3]
+studuents[4][3]
+
+studuents[0][4]
+studuents[1][4]
+studuents[2][4]  ->
+studuents[3][4]
+studuents[4][4] -->

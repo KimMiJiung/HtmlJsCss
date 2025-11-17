@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>데이터타입과 형변환</title>
+</head>
+<body>
+    <h3>데이터타입과 형변환</h3>
+    <script>
+        let a = 10, b = "3";
+        let x = 3.4, y = "4.2"; 
+
+        console.log(a + " : " + typeof(a));
+        console.log(b + " : " + typeof(b));
+
+        // 1. 문자열은 숫자로 변환
+        console.log(a - b);  // 7 -> 숫자
+        console.log(a * b);  // 30 -> 숫자
+        console.log(a / b);  // 3.3333333333333335  -> 숫자
+        console.log(a % b);  // 1 -> 숫자
+        console.log(a + b);  // 103 -> 문자열로 취급하여 연결
+        console.log(a + Number(b)); // 13 -> 숫자
+        console.log(a + parseInt(b));  // 13 -> 숫자
+        console.log("-----");
+
+        console.log(x + y);  // 3.44.2 -> 문자열 연결
+        console.log(x + Number(y)); // 7.6 -> 실수
+        console.log(x + parseFloat(y)); // 7.6 -> 실수
+        console.log(x + parseInt(y)); // 7.4 -> 정수, 소수점을 잘라냄 
+
+        // 2. 숫자를 문자열로 변환
+        let s = String(a);  // 문자열
+        console.log(s + " : " +  typeof(s));
+        console.log("-----");
+
+        // 3. 데이터를 논리값으로 변환
+        let n1 = 10, n2 = -10, n3= 3.5, n4 = 0;
+        let s1 = "Javascript", s2 = "", s3= " ", s4 = "HTML";
+        let x1, x2 = null;
+        let o1 = Object();
+
+        console.log(n1 + " , " + typeof(n1) + " , " + Boolean(n1));  // true
+        console.log(n2 + " , " + typeof(n2) + " , " + Boolean(n2));  // true
+        console.log(n3 + " , " + typeof(n3) + " , " + Boolean(n3));  // true
+        console.log(n4 + " , " + typeof(n4) + " , " + Boolean(n4));  // false              
+
+        console.log(s1 + " , " + typeof(s1) + " , " + Boolean(s1));  // true
+        console.log(s2 + " , " + typeof(s2) + " , " + Boolean(s2));  // false
+        console.log(s3 + " , " + typeof(s3) + " , " + Boolean(s3));  // true
+        
+        console.log(x1 + " , " + typeof(x1) + " , " + Boolean(x1));  // undefined unedefined false       
+        console.log(x2 + " , " + typeof(x2) + " , " + Boolean(x2));  // null object false
+        console.log(s1-s4 + " , " + typeof(s1-s4) + " , " + Boolean(s1-s4));  // Nan Number false       
+        console.log(o1 + " , " + typeof(o1) + " , " + Boolean(o1));  // object object true        
+
+
+
+    </script>
+</body>
+</html>

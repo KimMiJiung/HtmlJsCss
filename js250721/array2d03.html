@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2차원 배열 활용</title>
+    <style>
+        #container {
+            width: 800px;
+            margin: 0 auto;
+        }
+        table {
+            width: 100%;
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+        tr{height: 50px;}
+        th, td {
+            border: 1px solid black;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div id="container">
+
+    
+    <script>
+        // 문제2) 각 월별 꽃명, 꽃말, 이미지를 2차원 배열을 사용하여 저장하고, 
+        // 테이블을 활용하여 웹화면에 출력하시오
+        // <출력화면>
+        // 1월/2월/3월/4월
+        // 5월/6월/7월/8월
+        // 9월/10월/11월/12월
+
+       // 2차원 배열
+        let flower = [
+            ["1월", "수선화", "고결, 신비, 자기애", "<img src='images/f01.JPG'>"],
+            ["2월", "물망초", "진실한 사랑", "<img src='images/f02.JPG'>"],
+            ["3월", "벚꽃", "순결", "<img src='images/f03.JPG'>"],
+            ["4월", "델피늄", "쉽게 변함, 거만", "<img src='images/f04.JPG'>"],
+            ["5월", "튤립", "영원한 애정", "<img src='images/f05.JPG'>"],
+            ["6월", "장미", "낭만적인 사랑", "<img src='images/f06.JPG'>"],
+            ["7월", "해바라기", "애모,숭배", "<img src='images/f07.JPG'>"],
+            ["8월", "양귀비", "위안", "<img src='images/f08.JPG'>"],
+            ["9월", "다알리아", "감사, 우아, 화려함", "<img src='images/f09.JPG'>"],
+            ["10월", "소국", "진실, 성실", "<img src='images/f10.JPG'>"],
+            ["11월", "금잔화", "겸손, 인내", "<img src='images/f11.JPG'>"],
+            ["12월", "동백꽃", "누구보다 당신을 사랑합니다.", "<img src='images/f12.JPG'>"] 
+        ];
+        document.write(`<table>`);
+
+        for (let i = 0; i < flower.length; i++) {
+            document.write(`<tr>`);           
+            for (let j = 0; j < flower[i].length; j++) {      
+                document.write(`<td> ${flower[i][j]} </td>`);
+            }
+            document.write(`</tr>`);
+        }
+        document.write(`</table>`);
+       
+
+
+    </script>
+</div>    
+</body>
+</html>

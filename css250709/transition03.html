@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>transition 03</title>
+    <style>
+        #wrapper > div {
+            float: left;
+            width: 100px;
+            height: 50px;
+            margin: 5px 10px;
+            padding: 5px;
+            background-color: blue;
+            border-radius: 5px;            
+            color: white;
+            font-weight: bold;
+            text-align: center;
+        }
+        #wrapper:hover div {
+            height: 400px;
+        }
+        .ease {
+            transition: height 3s ease;
+            /* transition-property: height;
+            transition-duration: 3s;
+            transition-timing-function: ease; */
+        }
+        .linear {
+            transition-duration: 3s;
+            transition-timing-function: linear;
+        }
+        .ease-in {
+            transition-duration: 3s;
+            transition-timing-function: ease-in;
+        }
+        .ease-out {
+            transition-duration: 3s;
+            transition-timing-function: ease-out;
+        }
+        .ease-in-out {
+            transition-duration: 3s;
+            transition-timing-function: ease-in-out;
+        }
+        .cubic-bezier {
+            transition-duration: 3s;
+            transition-timing-function: cubic-bezier(0.5, 03, 0.6, 0.8);            
+        }
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <div class="ease">ease</div>
+        <div class="linear">linear</div>
+        <div class="ease-in">ease-in</div>
+        <div class="ease-out">ease-out</div>
+        <div class="ease-in-out">ease-in-out</div>
+        <div class="cubic-bezier">cubic-bezier</div>        
+    </div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #container { width: 900px; margin: 10px auto;}
+        #box1, #box2 {
+            display: flex; justify-content: center; align-items: center;
+            width: 100%; height: 200px; border: 1px solid gray;
+        }
+        img { width: 150px; height: 150px; margin: 10px;}
+        #btns {text-align: center;}
+        #btnImg {
+            width: 200px; height:50px; 
+            background-color:#000; color: #fff;
+            border-radius: 10px; margin-top: 20px;
+            font-weight: bold; font-size: 1.02em; cursor:pointer;
+        }
+    </style>
+    <script>
+        // 문제1) 웹페이지를 로딩할 때 box1에 강아지 이미지 5개를 추가하고, 버튼을 클릭했을 때 고양이 이미지를 5개 추가하시오.
+        document.addEventListener("DOMContentLoaded", () => {
+   
+        });
+    
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>1. 강아지 이미지 불러오기 (웹페이지 로딩할 때)</h2>
+        <div id="box1">
+            <img>
+            <img>
+            <img>
+            <img>
+            <img>                                   
+        </div>
+        <h2>2. 고양이 이미지 불러오기 (버튼을 클릭할 때)</h2>
+        <div id="box2">
+            <img>
+            <img>
+            <img>
+            <img>
+            <img>                                                
+        </div>
+        <div id="btns">
+            <button id="btnImg" >고양이 이미지 불러오기</button>
+        </div>
+
+    </div>
+</body>
+</html>

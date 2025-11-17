@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>if 05</title>
+</head>
+<body>
+    <script>
+        // 문제1) 숫자 2개와 연산자를 입력하여 산술 연산을 하는 프로그래밍을 하는 계산기 프로그램을 작성하시오.
+        // <입력 화면>
+        // 숫자 1을 입력하시오. 10
+        // 숫자 2을 입력하시오. 3
+        // 연산자를 입력하시오. %
+
+        // <출력 화면 >
+        // 10 + 20 = 3
+        // 30 - 10 = 20
+        // 10 * 20 = 200
+        // 10 / 3 = 3.3333333333333334
+        // 10 % 3 = 3
+
+        let n1 = Number(prompt("숫자 1을 입력하시오."));
+        let n2 = Number(prompt("숫자 2을 입력하시오."));
+        let op = prompt("연산자를 입력하시오");
+        
+        if (op == "+") {
+            console.log(`${n1} ${op} ${n2} = ${n1 + n2}`);
+        } else if(op == "-") {
+            console.log(`${n1} ${op} ${n2} = ${n1 - n2}`);
+        } else if(op == "*") {
+            console.log(`${n1} ${op} ${n2} = ${n1 * n2}`);
+        } else if(op == "/") { 
+            console.log(`${n1} ${op} ${n2} = ${n1 / n2}`);
+        } else if(op == "%") {
+            console.log(`${n1} ${op} ${n2} = ${n1 % n2}`);            
+        }
+
+        
+
+        
+    </script>
+
+
+</body>
+</html>

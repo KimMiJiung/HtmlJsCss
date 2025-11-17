@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Slider 01</title>
+    <style>
+        #container { width: 1600px; margin: auto; }
+        h1 { text-align: center;}
+        #wrapSlider { width: 100%; height: 600px; border: 1px solid gray; display: flex; align-items: center; justify-content: center;}
+        .slider img { width: 350px; height: 460px;}
+    </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bxslider@4.2.17/dist/jquery.bxslider.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bxslider@4.2.17/dist/jquery.bxslider.min.js"></script>
+    <script>
+        $(document).ready(() => {
+            let imgList = ["images/img01.jpg","images/img02.jpg","images/img03.jpg","images/img04.jpg","images/img05.jpg",
+                "images/img06.jpg","images/img07.jpg","images/img08.jpg","images/img09.jpg","images/img10.jpg",
+                "images/img11.jpg","images/img12.jpg","images/img13.jpg","images/img14.jpg","images/img15.jpg",
+                "images/img16.jpg","images/img17.jpg","images/img18.jpg","images/img19.jpg","images/img20.jpg"
+            ];
+
+           $(imgList).each((i, e) => {
+                console.log(e);
+                let newTag = $("<div>").append($("<img>").attr("src", e));
+                $(".slider").append(newTag);
+            });
+
+
+            // bxSlider에 들어가 이미지 생성
+            $(".slider").bxSlider({
+                slideWidth: 350,           // 슬라이드의 너비
+                slideHeder: 460,           // 슬라이드의 높이
+                maxSlides: 4,              // 최대 노출 개수
+                minSlides: 2,              // 최소 노출 개수
+                slideMargin: 20,           // 슬라이드의 좌우 마진
+                moveSlides: 1,             // 슬라이드 이동개수
+                auto: true,                // 자동 화면전환 여부: 기본값(flase)
+                speed: 1000,               // 화면이동 시간
+                pause: 4000,               // 화면전환 시간: 이동(1초) + 지연(3초) = 4초
+                controls: true,            // 이전, 다음 버튼 유무: 기본값(true)
+                autoControls: false,       // 재생, 정지 버튼 유무: 기본값(false)
+                pager: true,               // 블릿의 유무: 기본값(true)
+                autoHover: true,           // 마우스를 올렸을 때 화면전환 여부, 기본값(false)
+                stopAutoOnClick: false,     //  블릿을 클릭했을 때 화면 전환 여부,기본값(false)
+                infiniteLoop: true,        // 화면전환 무한루프 여부: 기본값(true)
+                // 추가 옵션
+                mode: "horizontal",        // 화면전환 방향: horizontal(가로, 기본값), vertical(세로)
+                autoDirection: "next",     // 화면전환 진행 방향: next(기본값, 오른쪽에서 왼쪽으로 이동), previous(왼쪽에서 오른쪽으로 이동)
+                startSlider: 0,            // 슬라이드 시작 인덱스: 기본값(0), 인덱스는 0번부터 시작
+                randomStart: false,         // 슬라이드 시작 번호 랜덤 여부: 기본값(flase)
+
+            })
+        })
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h1>bxSlider 활용</h1>
+        <div id="wrapSlider">
+            <div class="slider">
+                <!-- <div><img src="images/img01.jpg"></div>
+                <div><img src="images/img02.jpg"></div>
+                <div><img src="images/img03.jpg"></div>
+                <div><img src="images/img04.jpg"></div>
+                <div><img src="images/img05.jpg"></div>
+                <div><img src="images/img06.jpg"></div>
+                <div><img src="images/img07.jpg"></div>
+                <div><img src="images/img08.jpg"></div>
+                <div><img src="images/img09.jpg"></div>
+                <div><img src="images/img10.jpg"></div>
+                <div><img src="images/img11.jpg"></div>
+                <div><img src="images/img12.jpg"></div>
+                <div><img src="images/img13.jpg"></div>
+                <div><img src="images/img14.jpg"></div>
+                <div><img src="images/img15.jpg"></div>
+                <div><img src="images/img16.jpg"></div>
+                <div><img src="images/img17.jpg"></div>
+                <div><img src="images/img18.jpg"></div>
+                <div><img src="images/img19.jpg"></div>
+                <div><img src="images/img20.jpg"></div> -->
+
+
+            </div>            
+        </div>
+    </div>
+    
+</body>
+</html>

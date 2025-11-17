@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .searchArea {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            overflow: hidden;
+            border: 1px solid #777777;
+            border-radius: 3px;
+        }
+
+        .searchArea input {
+            width: 200px;
+            height: 45px;
+            padding: 5px 15px;
+            border: none;
+            box-sizing: border-box;
+            font-size: 1em;
+            outline: none;
+        }
+
+        .searchArea input::placeholder{
+            color: #777777;
+        }
+
+        .searchArea button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 50px;
+            height: 45px;
+            border: none;
+            background-color: transparent;
+            cursor: pointer;
+        }
+        .searchArea button::after {
+            width: 24px;
+            height: 24px;
+            background-image: url("../css250714/images/search.png");
+            background-repeat: no-repeat;
+            content: '';
+        }
+
+    </style>
+</head>
+<body>
+<form action="#" class="searchArea">
+    <label>
+        <input type="text" placeholder="키워드를 입력하세요">
+    </label>
+    <button type="submit" aria-label="검색"></button>
+</form>
+</body>
+</html>
